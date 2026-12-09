@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Takt Timer",
+  "version": "1.0.0",
+  "description": "A simple and minimal focus timer.",
+ "permissions": [
+  "alarms",
+  "storage",
+  "notifications",
+  "offscreen"
+],
+  "icons": {
+    "128": "icon.png"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

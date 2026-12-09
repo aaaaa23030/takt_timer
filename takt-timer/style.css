@@ -1,0 +1,273 @@
+:root {
+  color-scheme: dark;
+
+  --bg: #12131b;
+  --surface: #1b1d29;
+  --surface-hover: #252838;
+  --border: #2d3144;
+
+  --text: #eef0fa;
+  --muted: #a3a8c3;
+  --subtle: #7a809d;
+
+  --accent: #95a4f9;
+  --accent-hover: #abb8fb;
+  --accent-text: #10121f;
+
+  --shadow: 0 8px 24px rgba(5, 6, 14, 0.35);
+}
+
+body.light {
+  color-scheme: light;
+
+  --bg: #f6f7fc;
+  --surface: #ffffff;
+  --surface-hover: #eceefa;
+  --border: #dcdff0;
+
+  --text: #151728;
+  --muted: #545a76;
+  --subtle: #666c88;
+
+  --accent: #4a5bd4;
+  --accent-hover: #3b4bc0;
+  --accent-text: #ffffff;
+
+  --shadow: 0 8px 24px rgba(40, 50, 120, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.timer {
+  padding: 22px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: 2px;
+}
+
+.brand-icon {
+  color: var(--accent);
+  font-size: 25px;
+}
+
+.settings {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 9px;
+  font-size: 20px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.settings:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.clock {
+  text-align: center;
+  padding: 38px 0 30px;
+}
+
+.subtitle {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.time {
+  color: var(--text);
+  font-size: 58px;
+  font-weight: 700;
+  letter-spacing: -2.5px;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.controls button {
+  flex: 1;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    transform 0.15s ease;
+}
+
+.controls button:active {
+  transform: scale(0.97);
+}
+
+.start-button {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.start-button:hover {
+  background: var(--accent-hover);
+}
+
+.reset-button {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.reset-button:hover {
+  background: var(--surface-hover);
+}
+
+.presets {
+  display: flex;
+  gap: 5px;
+  margin-top: 18px;
+}
+
+.presets button {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.15s ease;
+}
+
+.presets button:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.presets button:active {
+  transform: scale(0.94);
+}
+
+.presets button.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 750;
+}
+
+footer {
+  margin-top: 25px;
+  color: var(--subtle);
+  text-align: center;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 1.5px;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Time editing */
+
+.time {
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+.time-editor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.time-editor input {
+  width: 2ch;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  border-bottom: 2px solid var(--accent);
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -2.5px;
+  text-align: center;
+  caret-color: var(--accent);
+}
+
+.time-editor input::selection {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.time-editor .separator {
+  color: var(--muted);
+  user-select: none;
+}
+
+.time-editor {
+  padding: 12px 14px;
+  margin: -12px -14px;
+}

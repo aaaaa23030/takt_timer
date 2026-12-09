@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Takt Timer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="timer">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon">◷</span>
+        <span>TAKT</span>
+      </div>
+      <button class="settings" id="theme-toggle" aria-label="Toggle theme">☼</button>
+    </header>
+
+    <section class="clock">
+      <p class="subtitle">FOCUS SESSION</p>
+      <div class="time" id="time">25:00</div>
+      <p class="status" id="status">Ready to focus</p>
+    </section>
+
+    <section class="controls">
+      <button class="start-button" id="start">Start</button>
+      <button class="reset-button" id="reset">Reset</button>
+    </section>
+
+<section class="presets">
+  <button data-minutes="5">5</button>
+  <button data-minutes="10">10</button>
+  <button data-minutes="15">15</button>
+  <button data-minutes="25" class="selected">25</button>
+  <button data-minutes="30">30</button>
+  <button data-minutes="45">45</button>
+  <button data-minutes="60">60</button>
+</section>
+
+    <footer>FOCUS ON WHAT MATTERS</footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
